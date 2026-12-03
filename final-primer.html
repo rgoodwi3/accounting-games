@@ -595,7 +595,7 @@ table.ledger.mini th{padding:6px 8px}
   }));
 
   // journal entries
-  function reveal(card,open){ card.classList.toggle('open',open); const b=card.querySelector('.reveal-btn'); b.setAttribute('aria-expanded',open); b.textContent=open?'Hide entry':'Reveal entry'; if(open) card.dataset.seen='1'; }
+  function reveal(card,open){ card.classList.toggle('open',open); const b=card.querySelector('.reveal-btn'); b.setAttribute('aria-expanded',open); const nn=b.dataset.noun||'entry'; b.textContent=(open?'Hide ':'Reveal ')+nn; if(open) card.dataset.seen='1'; }
   document.querySelectorAll('.je-card').forEach(card=>{
     card.querySelector('.reveal-btn').addEventListener('click',()=>reveal(card,!card.classList.contains('open')));
     card.querySelector('.cover').addEventListener('click',()=>reveal(card,true));
