@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACCT 1101 Comprehensive Final Primer</title>
+<style>
+/* VOICE: calm, encouraging course primer · IDEA: a deck of study cards you flip through
+   PICTURE: the card itself (flashcards, entries, statements) · COLOUR: UNH navy + gold on Apple light grey
+   TYPE: system SF stack, tight display tracking · LAYOUT: one page at a time, translucent top bar, Back/Next dock */
+
+:root{color-scheme:light;
+  --navy:#002d72; --navy-2:#0a3f8f; --navy-ink:#0b1f44;
+  --gold:#ffc72c; --gold-2:#f2b300; --gold-soft:#fff6db;
+  --ink:#1d1d1f; --ink-2:#424245; --ink-3:#6e6e73;
+  --bg:#f5f5f7; --card:#ffffff; --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.05);
+  --green:#1f8a4c; --green-bg:#e9f7ef; --red:#c4314b; --red-bg:#fdecef;
+  --radius:20px; --radius-sm:12px;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  --spring:cubic-bezier(.32,.72,0,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 500px at 85% -10%,rgba(255,199,44,.28),transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy-ink) 100%);padding:72px 0 88px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--gold)}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+.hero h1{font-size:clamp(40px,6.2vw,72px);line-height:1.03;letter-spacing:-.025em;margin:14px 0 14px;font-weight:700}
+.hero p.lede{font-size:clamp(18px,2.1vw,22px);line-height:1.4;color:rgba(255,255,255,.82);max-width:640px;margin:0;letter-spacing:-.005em}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;padding:10px 16px;font-size:14px;color:rgba(255,255,255,.85)}
+.stat b{display:block;font-size:22px;color:#fff;letter-spacing:-.01em}
+
+/* ---------- nav */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(245,245,247,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;transition:background .2s,color .2s}
+nav.toc a:hover{background:rgba(0,0,0,.05)}
+nav.toc a.active{background:var(--navy);color:#fff}
+nav.toc .brand{font-weight:700;color:var(--navy);padding-left:0;margin-right:8px}
+nav.toc .brand:hover{background:none}
+
+/* ---------- sections */
+section.block{padding:72px 0 8px}
+.kicker{font-size:14px;font-weight:600;color:var(--navy);letter-spacing:.02em;margin:0 0 6px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.022em;margin:0 0 14px;font-weight:700}
+.intro{font-size:19px;color:var(--ink-2);max-width:720px;margin:0 0 32px;letter-spacing:-.003em}
+h3{font-size:21px;letter-spacing:-.012em;margin:0;line-height:1.25}
+h4{font-size:18px;letter-spacing:-.008em;margin:0 0 14px;line-height:1.35;font-weight:600}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+
+/* ---------- options */
+.options{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.opt-card{position:relative;overflow:hidden}
+.opt-card .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(0,45,114,.08);color:var(--navy)}
+.opt-card.featured{background:linear-gradient(180deg,#fff 0%,#fffbef 100%);box-shadow:0 0 0 2px var(--gold),var(--shadow)}
+.opt-card.featured .tag{background:var(--gold);color:var(--navy-ink)}
+.opt-card h3{margin:14px 0 6px;font-size:24px}
+.opt-card p{color:var(--ink-2);margin:0 0 6px}
+.opt-card .use{margin-top:16px;font-size:15px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg);color:var(--ink-2)}
+.opt-card.featured .use{background:#fff;border:1px solid rgba(242,179,0,.35)}
+.compare{margin-top:20px;padding:8px 28px}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:14px 12px;vertical-align:top;border-bottom:1px solid var(--line-2)}
+table.cmp thead th{font-size:13px;color:var(--ink-3);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+table.cmp tbody th{color:var(--ink-3);font-weight:500;width:22%}
+table.cmp td:last-child{background:rgba(255,199,44,.08)}
+table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0;font-weight:700;color:var(--ink)}
+.callouts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.callout{padding:22px 22px 20px}
+.callout .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;background:rgba(0,45,114,.08)}
+.callout .ico svg{width:22px;height:22px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.callout.gold .ico{background:var(--gold-soft)}
+.callout.gold .ico svg{stroke:#a37800}
+.callout h4{margin:0 0 6px;font-size:17px}
+.callout p{margin:0;color:var(--ink-2);font-size:15px}
+
+/* ---------- terms */
+.toolbar{display:flex;gap:12px;align-items:center;margin:0 0 20px;flex-wrap:wrap}
+.search{flex:1;min-width:240px;position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 16px 12px 42px;border-radius:12px;border:1px solid var(--line);background:#fff;outline:none;transition:box-shadow .2s,border-color .2s}
+.search input:focus{border-color:var(--navy);box-shadow:0 0 0 4px rgba(0,45,114,.12)}
+.search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);stroke:var(--ink-3);fill:none;stroke-width:2}
+.note-pill{font-size:14px;font-weight:600;color:#7a5a00;background:var(--gold-soft);border-radius:999px;padding:8px 14px}
+.groups{columns:2;column-gap:20px}
+.group{break-inside:avoid;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 20px;overflow:hidden}
+.group header{padding:18px 22px 12px}
+.group .ch{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--navy)}
+.group h3{margin-top:2px}
+.group dl{margin:0}
+.term{padding:12px 22px;border-top:1px solid var(--line-2)}
+.term dt{font-weight:600;font-size:16px;letter-spacing:-.005em}
+.term dd{margin:2px 0 0;color:var(--ink-2);font-size:15px;line-height:1.45}
+.term mark{background:rgba(255,199,44,.45);border-radius:3px;color:inherit;padding:0 1px}
+.red{color:var(--red)}
+.empty{display:none;text-align:center;color:var(--ink-3);padding:24px}
+
+/* ---------- MC */
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.qnum{font-size:13px;font-weight:600;color:var(--ink-3);margin:0 0 6px;letter-spacing:.02em}
+ol.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opt{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;font-size:15px;line-height:1.4;color:var(--ink);background:var(--bg);border:1px solid transparent;border-radius:12px;padding:11px 14px;cursor:pointer;transition:transform .12s ease-out,background .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.opt:hover{background:#ececf0}
+.opt:active{transform:scale(.98)}
+.opt .key{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#fff;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.opt.correct{background:var(--green-bg);border-color:rgba(31,138,76,.35)}
+.opt.correct .key{background:var(--green);color:#fff;box-shadow:none}
+.opt.wrong{background:var(--red-bg);border-color:rgba(196,49,75,.3)}
+.opt.wrong .key{background:var(--red);color:#fff;box-shadow:none}
+.mcq.done .opt:not(.correct):not(.wrong){opacity:.55}
+.feedback{min-height:22px;margin:12px 0 0;font-size:14px;font-weight:600}
+.feedback.ok{color:var(--green)} .feedback.no{color:var(--red)}
+.print-answer{display:none}
+.score{display:flex;align-items:center;gap:12px;margin:20px 0 0}
+.btn{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;transition:transform .12s ease-out,background .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy-2)}
+.btn.ghost{background:rgba(0,0,0,.05);color:var(--ink)}
+.score-text{font-size:15px;color:var(--ink-2)}
+
+/* ---------- JE */
+.co-line{color:var(--ink-2);margin:0 0 18px}
+ol.je{margin:0;padding:0;list-style:none}
+li.je-item{padding:16px 0 18px;border-top:1px solid var(--line-2);break-inside:avoid}
+li.je-item:first-child{border-top:0;padding-top:4px}
+.je-q{display:grid;grid-template-columns:30px 110px 1fr;gap:4px 10px;margin:0 0 10px;align-items:baseline}
+.je-n{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.je-q .date{font-weight:600;color:var(--ink-3);font-size:15px}
+table.jebox{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+table.jebox th{background:rgba(0,45,114,.06);color:var(--navy);font-weight:600;text-align:left;padding:6px 10px;border:1px solid rgba(0,45,114,.18)}
+table.jebox th.c-amt{text-align:center}
+table.jebox .c-date{width:14%}table.jebox .c-amt{width:17%}
+table.jebox td{height:46px;border:1px solid rgba(0,45,114,.18);background:#fff}
+/* ---------- reveal */
+details.reveal{margin-top:20px;border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);overflow:hidden}
+details.reveal>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;font-weight:600;color:var(--navy);-webkit-tap-highlight-color:transparent}
+details.reveal>summary::-webkit-details-marker{display:none}
+details.reveal>summary:active{background:rgba(0,0,0,.03)}
+details.reveal>summary .chev{width:28px;height:28px;border-radius:50%;background:rgba(0,45,114,.08);display:grid;place-items:center;transition:transform .45s var(--spring)}
+details.reveal>summary .chev svg{width:14px;height:14px;stroke:var(--navy);fill:none;stroke-width:2.4}
+details.reveal[open]>summary .chev{transform:rotate(180deg)}
+details.reveal .body{padding:0 24px 24px}
+details.reveal .body > *{animation:rise .5s var(--spring) both}
+@keyframes rise{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------- tables */
+.table-wrap{overflow-x:auto}
+table.ledger{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+table.ledger th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.ledger td{padding:9px 12px;border-bottom:1px solid var(--line-2)}
+table.ledger tr.first td{border-top:1px solid var(--line)}
+table.ledger tbody tr:first-child td{border-top:0}
+table.ledger .amt{text-align:right;white-space:nowrap}
+table.ledger .num{color:var(--navy);font-weight:700;width:36px}
+table.ledger td.cr{padding-left:40px}
+table.ledger tr.total td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+table.ledger.plain td{border-bottom:0;padding:6px 12px}
+table.ledger.plain tr.ind td:first-child{padding-left:30px}
+table.ledger.plain tr.head td{font-weight:700;padding-top:14px}
+table.ledger.plain tr.sub td{font-weight:600}
+table.ledger.plain tr.sub td:last-child{border-top:1px solid var(--ink-3)}
+table.ledger.plain tr.total td{border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+.stmts{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.stmt{background:var(--bg);border-radius:16px;padding:18px 14px}
+.stmt.bs{grid-column:2;grid-row:1 / span 2}
+.stmt-head{text-align:center;display:flex;flex-direction:column;gap:1px;margin-bottom:10px;font-size:14px;color:var(--ink-2)}
+.stmt-head strong{color:var(--ink);font-size:15px}
+
+/* ---------- cash flow */
+ul.cf-list{list-style:none;margin:0;padding:0}
+li.cf{display:grid;grid-template-columns:28px 1fr auto auto 28px;gap:12px;align-items:center;padding:20px 0;border-top:1px solid var(--line-2)}
+li.cf:first-child{border-top:0}
+.cf-num{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.segmented{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px;gap:2px}
+.seg{font:inherit;font-size:14px;font-weight:600;min-width:38px;padding-inline:8px;padding:6px 0;border:0;border-radius:8px;background:transparent;color:var(--ink-2);cursor:pointer;transition:background .25s var(--spring),color .2s,box-shadow .25s,transform .12s ease-out;-webkit-tap-highlight-color:transparent}
+.seg:active{transform:scale(.94)}
+.seg[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.cf-result{font-size:18px;text-align:center}
+li.cf.ok .seg[aria-pressed="true"]{color:var(--green)} li.cf.no .seg[aria-pressed="true"]{color:var(--red)}
+.segmented.su{margin-left:6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;font-size:14px;color:var(--ink-2)}
+.legend b{color:var(--navy)}
+ul.cf-sol{list-style:none;padding:0;margin:0;columns:2;column-gap:24px}
+ul.cf-sol li{break-inside:avoid;padding:6px 0;display:flex;gap:10px;align-items:baseline;font-size:15px}
+ul.cf-sol em{color:var(--ink-3);font-style:normal}
+.badge{flex:none;width:26px;height:22px;border-radius:6px;display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.b-O{background:#2d6cdf}.b-I{background:#7a4cc2}.b-F{background:#d9822b}.b-N{background:#8e8e93}
+
+.counts{display:flex;flex-wrap:wrap;gap:10px;margin:-14px 0 24px}
+.counts div{display:flex;flex-direction:column;gap:1px;padding:10px 16px;border-radius:14px;background:#fff;box-shadow:var(--shadow);min-width:200px}
+.counts div:first-child{background:var(--navy);color:#fff}
+.counts span{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.counts b{font-size:16px;letter-spacing:-.005em}
+.su-tag{flex:none;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--ink-2);min-width:64px;text-align:center}
+.su-P{background:var(--green-bg);color:var(--green)}.su-M{background:var(--red-bg);color:var(--red)}
+.je-sol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.je-sol{background:var(--bg);border-radius:14px;padding:10px 12px;break-inside:avoid}
+.je-sol p{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink-3)}
+.je-sol .je-n{display:inline-block;width:22px}
+table.ledger.mini td{border-bottom:0;padding:3px 8px;font-size:14px}
+table.ledger.mini td.cr{padding-left:30px}
+tr.link td{background:var(--gold-soft);color:#6b4e00}
+tr.link td:first-child{border-radius:6px 0 0 6px} tr.link td:last-child{border-radius:0 6px 6px 0;font-weight:700}
+.stmts{position:relative;grid-template-rows:auto 1fr}
+.stmts>.stmt{align-self:start}
+svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+svg.links path{fill:none;stroke:var(--gold-2);stroke-width:2;stroke-linecap:round}
+svg.links .head{fill:var(--gold-2);stroke:none}
+.links-note{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);margin:0 0 12px}
+.links-note i{width:22px;height:12px;border-radius:4px;background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold-2)}
+/* ---------- FS */
+.fs-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+ul.tips{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+ul.tips li{display:flex;gap:10px;font-size:15px;color:var(--ink-2)}
+ul.tips li::before{content:"";flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--gold-2)}
+.atb-head{text-align:center;margin-bottom:8px;font-size:14px;color:var(--ink-2)}
+.atb-head strong{display:block;color:var(--ink);font-size:16px}
+
+p.mckey{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0;font-variant-numeric:tabular-nums}
+p.mckey b{color:var(--navy);margin-right:4px}
+footer{padding:72px 0 64px;color:var(--ink-3);font-size:14px;text-align:center}
+footer .mark{display:inline-block;width:36px;height:4px;background:var(--gold);border-radius:2px;margin-bottom:14px}
+
+@media screen and (max-width:820px){
+  .je-sol-grid{grid-template-columns:1fr}
+  .options,.callouts,.mc-grid,.fs-grid,.stmts{grid-template-columns:1fr}
+  .stmt.bs{grid-column:auto;grid-row:auto}
+  .groups{columns:1}
+  ul.cf-sol{columns:1}
+  .je-q{grid-template-columns:26px 1fr}
+  .je-q > span:last-child{grid-column:2}
+  li.cf{grid-template-columns:24px 1fr;}
+  li.cf .segmented{grid-column:2;justify-self:start}
+  li.cf .segmented.su{margin-top:-4px}
+  li.cf .cf-result{display:none}
+  .compare{padding:4px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:opacity .2s!important}
+  html{scroll-behavior:auto}
+}
+@media (prefers-reduced-transparency:reduce){
+  nav.toc{background:#f5f5f7;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+
+/* ---------- app shell */
+body{padding-bottom:96px}
+.bar{position:sticky;top:0;z-index:30;background:rgba(245,245,247,.74);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.bar .brand{font-weight:700;color:var(--navy);white-space:nowrap}
+.bar .brand small{font-weight:600;color:var(--ink-3);margin-left:6px}
+.bar .where{flex:1;min-width:0;font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;color:var(--navy);background:rgba(0,45,114,.08);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;transition:transform .12s ease-out,background .2s}
+.menu-btn:active{transform:scale(.96)}
+.menu-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.steps{display:flex;gap:6px;padding-bottom:10px}
+.step{display:flex;flex-direction:column;gap:5px;min-width:0}
+.step .ticks{display:flex;gap:3px}
+.tick{flex:1;height:8px;min-width:6px;border:0;padding:0;border-radius:4px;background:rgba(0,0,0,.09);cursor:pointer;transition:background .25s,transform .15s ease-out}
+.tick:hover{background:rgba(0,45,114,.35)}
+.tick:active{transform:scaleY(1.4)}
+.tick.done{background:var(--navy)}
+.tick.now{background:var(--gold-2);box-shadow:0 0 0 2px rgba(242,179,0,.25)}
+.tick:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.step .lab{font:inherit;font-size:11.5px;font-weight:600;color:var(--ink-3);background:none;border:0;padding:0;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step .lab:hover{color:var(--navy)}
+.step.active .lab{color:var(--navy)}
+@media screen and (max-width:600px){ .step .lab{display:none} .step.active .lab{display:block;position:absolute;opacity:0} .steps{padding-bottom:12px} }
+.hero.compact{padding:44px 0 52px}
+.hero.compact h1{font-size:clamp(34px,5vw,56px)}
+section.page{padding:44px 0 8px}
+section.page.enter{animation:pageIn .45s var(--spring) both}
+section.page.enter.back{animation-name:pageInBack}
+@keyframes pageIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes pageInBack{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:rgba(245,245,247,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
+.dock .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dock .count{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.dock .btn{min-width:112px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.dock .btn[disabled]{opacity:.35;cursor:default}
+.dock .btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* menu sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(380px,92vw);background:rgba(255,255,255,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:-20px 0 60px rgba(0,0,0,.15);transform:translateX(104%);transition:transform .45s var(--spring);overflow-y:auto;padding:20px 20px 40px}
+body.menu-open .scrim{opacity:1;pointer-events:auto}
+body.menu-open .sheet{transform:none}
+.sheet h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet .close{font:inherit;border:0;background:rgba(0,0,0,.06);border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:18px;line-height:1}
+.sheet ol,.sheet>ul{list-style:none;margin:0;padding:0}
+.sheet .mg{margin-bottom:14px}
+.sheet .mg>span{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);margin:0 0 4px 10px}
+.sheet a{display:block;text-decoration:none;color:var(--ink);font-size:15px;padding:9px 10px;border-radius:10px}
+.sheet a:hover{background:rgba(0,0,0,.05)}
+.sheet a.current{background:var(--navy);color:#fff}
+/* ---------- flashcards */
+.ch-pill{display:inline-block;font-size:13px;font-weight:700;color:var(--navy);background:rgba(0,45,114,.08);border-radius:999px;padding:3px 10px;margin-right:6px;vertical-align:1px}
+.deck-tools,.je-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.deck-count{font-size:14px;color:var(--ink-3);margin-left:auto}
+.deck-count b{color:var(--navy)}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1400px}
+.flash{position:relative;display:grid;border:0;padding:0;background:none;font:inherit;text-align:left;cursor:pointer;min-height:170px;transform-style:preserve-3d;transition:transform .6s var(--spring);-webkit-tap-highlight-color:transparent}
+.flash:active{scale:.98}
+.flash[aria-pressed="true"]{transform:rotateY(180deg)}
+.flash .face{grid-area:1/1;display:flex;flex-direction:column;border-radius:var(--radius);padding:20px 22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow)}
+.flash .front{background:#fff;justify-content:center;align-items:center;text-align:center;gap:10px;border-top:4px solid var(--gold)}
+.flash .front .t{font-size:22px;font-weight:700;letter-spacing:-.015em;line-height:1.2;color:var(--ink)}
+.flash .hint{font-size:13px;color:var(--ink-3)}
+.flash .back{background:linear-gradient(160deg,var(--navy),var(--navy-ink));color:#fff;transform:rotateY(180deg);gap:8px}
+.flash .back .t2{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
+.flash .back .d{font-size:16px;line-height:1.45;color:rgba(255,255,255,.92)}
+.flash .back .red{color:#ff8fa0}
+.flash.seen .front::after{content:"";position:absolute;top:14px;right:16px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+/* ---------- JE cards */
+.co-card{margin-bottom:18px}
+.co-card h3{margin-bottom:4px}.co-card p{margin:0;color:var(--ink-2)}
+.je-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.je-card{display:flex;flex-direction:column;gap:12px}
+.je-top{display:flex;align-items:baseline;gap:10px}
+.je-top .je-n{font-size:22px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.je-top .date{font-weight:600;color:var(--ink-3)}
+.je-text{margin:0;font-size:16px}
+.reveal-wrap{position:relative;display:grid;border-radius:14px;background:var(--bg);min-height:150px;overflow:hidden}
+.reveal-wrap>*{grid-area:1/1}
+.reveal-wrap .cover{display:grid;place-items:center;text-align:center;padding:16px;color:var(--ink-3);font-size:14px;background:repeating-linear-gradient(-45deg,rgba(0,45,114,.035) 0 10px,transparent 10px 20px);transition:opacity .35s,transform .45s var(--spring)}
+.reveal-wrap .answer{padding:10px 8px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .5s var(--spring);visibility:hidden}
+.je-card.open .cover{opacity:0;transform:scale(.97);pointer-events:none}
+.je-card.open .answer{opacity:1;transform:none;visibility:visible}
+.reveal-btn{align-self:flex-start}
+table.ledger.mini th{padding:6px 8px}
+/* ---------- MC + FS */
+.fs-reveal{margin:20px 0}
+.fs-answer{animation:pageIn .45s var(--spring) both}
+.finish-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.stat-card span{font-size:13px;font-weight:600;color:var(--ink-3)}
+.stat-card b{display:block;font-size:40px;letter-spacing:-.02em;color:var(--navy);line-height:1.1;margin:4px 0}
+.stat-card small{color:var(--ink-3);font-size:14px}
+.checklist ul{margin:10px 0 0;padding-left:20px;color:var(--ink-2)}
+.checklist li{margin:6px 0}
+.counts{margin:-14px 0 22px}
+@media screen and (max-width:900px){ .deck{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media screen and (max-width:600px){
+  .deck,.je-grid,.finish-grid{grid-template-columns:1fr}
+  .bar .where{display:none}
+  .dock .btn{min-width:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  .flash{transition:none}
+  .flash .face{transition:opacity .2s}
+  .flash[aria-pressed="true"]{transform:none}
+  .flash[aria-pressed="true"] .front{opacity:0}
+  .flash .back{transform:none;opacity:0}
+  .flash[aria-pressed="true"] .back{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header class="hero compact">
+  <div class="wrap">
+    <span class="eyebrow"><i></i>University of New Haven · Pompea College of Business</span>
+    <h1>ACCT 1101<br>Comprehensive Final Primer</h1>
+    <p class="lede">Flip the flashcards, test yourself on the why, record the entries, and build the statements, one page at a time.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="brand">ACCT 1101<small>Final primer</small></span>
+    <span class="where" id="where"></span>
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="sheet" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Sections</button>
+  </div>
+  <div class="wrap steps" role="navigation" aria-label="Progress"><div class="step" data-group="Start" style="flex:2 2 0"><div class="ticks"><button type="button" class="tick" data-jump="welcome" title="Start here" aria-label="Start here"></button></div><button type="button" class="lab" data-jump="welcome">Start</button></div><div class="step" data-group="Key terms" style="flex:10 10 0"><div class="ticks"><button type="button" class="tick" data-jump="terms-chapters-1-2" title="Chapters 1–2 · The accounting system and the balance sheet" aria-label="Chapters 1–2 · The accounting system and the balance sheet"></button><button type="button" class="tick" data-jump="terms-chapters-3-4" title="Chapters 3–4 · The income statement and adjustments" aria-label="Chapters 3–4 · The income statement and adjustments"></button><button type="button" class="tick" data-jump="terms-chapter-5" title="Chapter 5 · Fraud, internal control, and cash" aria-label="Chapter 5 · Fraud, internal control, and cash"></button><button type="button" class="tick" data-jump="terms-chapters-6-7" title="Chapters 6–7 · Merchandising and inventory" aria-label="Chapters 6–7 · Merchandising and inventory"></button><button type="button" class="tick" data-jump="terms-chapter-8" title="Chapter 8 · Receivables" aria-label="Chapter 8 · Receivables"></button><button type="button" class="tick" data-jump="terms-chapter-9" title="Chapter 9 · Long-lived assets" aria-label="Chapter 9 · Long-lived assets"></button><button type="button" class="tick" data-jump="terms-chapter-10" title="Chapter 10 · Liabilities" aria-label="Chapter 10 · Liabilities"></button><button type="button" class="tick" data-jump="terms-chapter-11" title="Chapter 11 · Stockholders&#x27; equity" aria-label="Chapter 11 · Stockholders&#x27; equity"></button><button type="button" class="tick" data-jump="terms-chapter-12" title="Chapter 12 · The statement of cash flows" aria-label="Chapter 12 · The statement of cash flows"></button></div><button type="button" class="lab" data-jump="terms-chapters-1-2">Key terms</button></div><div class="step" data-group="Multiple choice" style="flex:4 4 0"><div class="ticks"><button type="button" class="tick" data-jump="mc-chapters-1-5" title="Chapters 1–5 (questions 1–5)" aria-label="Chapters 1–5 (questions 1–5)"></button><button type="button" class="tick" data-jump="mc-chapters-6-9" title="Chapters 6–9 (questions 6–11)" aria-label="Chapters 6–9 (questions 6–11)"></button><button type="button" class="tick" data-jump="mc-chapters-10-12" title="Chapters 10–12 (questions 12–18)" aria-label="Chapters 10–12 (questions 12–18)"></button></div><button type="button" class="lab" data-jump="mc-chapters-1-5">Multiple choice</button></div><div class="step" data-group="Journal entries" style="flex:5 5 0"><div class="ticks"><button type="button" class="tick" data-jump="je-1" title="Journal entries 1–4" aria-label="Journal entries 1–4"></button><button type="button" class="tick" data-jump="je-2" title="Journal entries 5–8" aria-label="Journal entries 5–8"></button><button type="button" class="tick" data-jump="je-3" title="Journal entries 9–12" aria-label="Journal entries 9–12"></button><button type="button" class="tick" data-jump="je-4" title="Journal entries 13–16" aria-label="Journal entries 13–16"></button></div><button type="button" class="lab" data-jump="je-1">Journal entries</button></div><div class="step" data-group="Cash flows" style="flex:2 2 0"><div class="ticks"><button type="button" class="tick" data-jump="cash-flows" title="Classify the cash flows" aria-label="Classify the cash flows"></button></div><button type="button" class="lab" data-jump="cash-flows">Cash flows</button></div><div class="step" data-group="Financial statements" style="flex:2 2 0"><div class="ticks"><button type="button" class="tick" data-jump="financial-statements" title="Financial statements" aria-label="Financial statements"></button></div><button type="button" class="lab" data-jump="financial-statements">Statements</button></div><div class="step" data-group="Finish" style="flex:2 2 0"><div class="ticks"><button type="button" class="tick" data-jump="finish" title="You&#x27;re ready" aria-label="You&#x27;re ready"></button></div><button type="button" class="lab" data-jump="finish">Finish</button></div></div>
+</div>
+
+<main class="wrap" id="main"><section class="page" id="welcome" data-label="Start here" data-group="Start" hidden>
+<p class="kicker">Start here</p>
+<h2>Two ways to take the final.</h2>
+<p class="intro">Both exams are worth 100 points. This primer prepares you for the comprehensive final. If you choose the Chapters 10–12 final, study with the practice exam instead. Click through at your own pace: nothing here is graded, and you can skip ahead anytime.</p>
+<div class="options">
+  <div class="card opt-card"><span class="tag">Option 1</span><h3>Chapters 10, 11 &amp; 12</h3><p>Liabilities, stockholders' equity, and the statement of cash flows, in the same format as Exam 4.</p><div class="use"><strong>How to study:</strong> work through the practice exam.</div></div>
+  <div class="card opt-card featured"><span class="tag">Option 2 · This primer</span><h3>Comprehensive</h3><p>Journal entries from across the course, financial statements from an adjusted trial balance, core terms, and cash flow classification.</p><div class="use"><strong>Why take it:</strong> it can replace another exam score, and a 70 or higher earns you at least the lowest passing grade in the course, or your recalculated grade if that is higher.</div></div>
+</div>
+<div class="card compare"><table class="cmp"><thead><tr><th></th><th>Option 1: Chapters 10, 11 &amp; 12</th><th>Option 2: Comprehensive</th></tr></thead><tbody><tr><th scope="row">Time allowed</th><td>120 minutes</td><td>120 minutes</td></tr><tr><th scope="row">Multiple choice</th><td>10 questions, 2 pts. each</td><td>20 questions, 1 pt. each</td></tr><tr><th scope="row">Matching</th><td>10 terms, 2 pts. each</td><td>14 terms, 1 pt. each</td></tr><tr><th scope="row">Journal entries</th><td>6 entries (liabilities and stockholders&#x27; equity), 4 pts. each</td><td>12 entries from Chapters 2–11, 3 pts. each</td></tr><tr><th scope="row">Other problems</th><td>Cash flow classification (10 pts.); statement of cash flows, indirect method (26 pts.)</td><td>Financial statements from an adjusted trial balance (20 pts.); cash flow classification (10 pts.)</td></tr><tr><th scope="row">Total</th><td>100 pts.</td><td>100 pts.</td></tr></tbody></table></div>
+<div class="callouts">
+  <div class="card callout gold"><h4>Bring one index card</h4><p>Both exams allow one 3×5 index card. You may write on both sides.</p></div>
+  <div class="card callout"><h4>Know the why</h4><p>Multiple-choice questions ask what something is or why it is done, not just the mechanics.</p></div>
+  <div class="card callout"><h4>Use Next and Back</h4><p>Or your arrow keys. The menu at the top jumps to any section.</p></div>
+</div></section><section class="page" id="terms-chapters-1-2" data-label="Chapters 1–2 · The accounting system and the balance sheet" data-group="Key terms" hidden>
+<p class="kicker">Key terms · Set 1 of 9</p>
+<h2>The accounting system and the balance sheet.</h2>
+<p class="intro"><span class="ch-pill">Chapters 1–2</span> Say the definition out loud, then tap the card to check yourself.</p>
+<div class="counts"><div><span>On the exam</span><b>14 matching terms, 1 pt. each</b></div><div><span>In this primer</span><b>76 terms in 9 sets</b></div></div>
+<div class="deck-tools"><button class="btn ghost flip-all" type="button">Reveal all</button><button class="btn ghost shuffle" type="button">Shuffle</button><span class="deck-count"><b class="seen">0</b> of 11 checked</span></div>
+<div class="deck"><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Asset</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Asset</span><span class="d">A resource owned or controlled by a company that is expected to provide future economic benefits.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Liability</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Liability</span><span class="d">An amount the company owes that it expects to pay with assets or services in the future.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Stockholders&#x27; equity</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Stockholders&#x27; equity</span><span class="d">The owners&#x27; claim on the company&#x27;s assets: contributed capital plus retained earnings.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Accounting equation</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Accounting equation</span><span class="d">Assets = Liabilities + Stockholders&#x27; Equity. It shows that a company&#x27;s resources come from creditors and owners.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Common stock</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Common stock</span><span class="d">The account for the amount owners invested in the corporation in exchange for shares.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Retained earnings</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Retained earnings</span><span class="d">Total net income earned over the company&#x27;s life, minus all dividends declared.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Dividends</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Dividends</span><span class="d">Distributions of a corporation&#x27;s earnings to its stockholders.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Debit / credit</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Debit / credit</span><span class="d">The left side / right side of an account. Assets, expenses, and dividends increase with debits; liabilities, equity, and revenues increase with credits.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Normal balance</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Normal balance</span><span class="d">The side (debit or credit) on which an account increases.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Ledger (T-account)</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Ledger (T-account)</span><span class="d">The collection of all accounts, showing the increases, decreases, and balance of each.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Trial balance</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Trial balance</span><span class="d">A list of all accounts and their balances, used to check that total debits equal total credits.</span></span></button></div></section><section class="page" id="terms-chapters-3-4" data-label="Chapters 3–4 · The income statement and adjustments" data-group="Key terms" hidden>
+<p class="kicker">Key terms · Set 2 of 9</p>
+<h2>The income statement and adjustments.</h2>
+<p class="intro"><span class="ch-pill">Chapters 3–4</span> Say the definition out loud, then tap the card to check yourself.</p>
+
+<div class="deck-tools"><button class="btn ghost flip-all" type="button">Reveal all</button><button class="btn ghost shuffle" type="button">Shuffle</button><span class="deck-count"><b class="seen">0</b> of 12 checked</span></div>
+<div class="deck"><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Revenue</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Revenue</span><span class="d">Amounts earned by selling goods or services to customers as part of normal operations.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Expense</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Expense</span><span class="d">The cost of resources used up to generate revenue during the period.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Net income</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Net income</span><span class="d">Revenues minus expenses for a period.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Accrual basis accounting</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Accrual basis accounting</span><span class="d">Records revenues when earned and expenses when incurred, whenever cash changes hands. Required by GAAP.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Revenue recognition principle</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Revenue recognition principle</span><span class="d">Revenue is recorded when the company does the work for the customer.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Expense recognition (matching) principle</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Expense recognition (matching) principle</span><span class="d">Expenses are recorded in the same period as the revenues they helped generate.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Deferred revenue</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Deferred revenue</span><span class="d">A liability for cash received before the related goods or services are provided.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Prepaid expense</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Prepaid expense</span><span class="d">An asset for an expense paid in advance, such as insurance or rent.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Contra account</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Contra account</span><span class="d">An account that offsets another account, such as Accumulated Depreciation offsetting Equipment.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Adjusted trial balance</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Adjusted trial balance</span><span class="d">The trial balance prepared after adjusting entries; the source for the financial statements.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Statement of retained earnings</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Statement of retained earnings</span><span class="d">Shows beginning retained earnings, plus net income, minus dividends, equals ending retained earnings.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Closing entries</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Closing entries</span><span class="d">Entries that move revenue, expense, and dividend balances into Retained Earnings and reset those accounts to zero. Remember: What color are closing entries? <strong class="red">R.E.D.</strong></span></span></button></div></section><section class="page" id="terms-chapter-5" data-label="Chapter 5 · Fraud, internal control, and cash" data-group="Key terms" hidden>
+<p class="kicker">Key terms · Set 3 of 9</p>
+<h2>Fraud, internal control, and cash.</h2>
+<p class="intro"><span class="ch-pill">Chapter 5</span> Say the definition out loud, then tap the card to check yourself.</p>
+
+<div class="deck-tools"><button class="btn ghost flip-all" type="button">Reveal all</button><button class="btn ghost shuffle" type="button">Shuffle</button><span class="deck-count"><b class="seen">0</b> of 5 checked</span></div>
+<div class="deck"><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Internal control</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Internal control</span><span class="d">Actions an organization takes to safeguard assets, produce reliable information, and comply with laws.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Fraud triangle</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Fraud triangle</span><span class="d">Fraud is most likely when a person has an incentive, an opportunity, and a way to rationalize it.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Segregation of duties</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Segregation of duties</span><span class="d">Splitting tasks so no one person can both commit and conceal an error or fraud (for example, handling cash and recording it).</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Sarbanes-Oxley Act (SOX)</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Sarbanes-Oxley Act (SOX)</span><span class="d">A 2002 law that requires public companies to assess and report on their internal controls.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Bank reconciliation</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Bank reconciliation</span><span class="d">Explains the differences between the bank&#x27;s cash balance and the company&#x27;s cash balance and identifies items the company still needs to record.</span></span></button></div></section><section class="page" id="terms-chapters-6-7" data-label="Chapters 6–7 · Merchandising and inventory" data-group="Key terms" hidden>
+<p class="kicker">Key terms · Set 4 of 9</p>
+<h2>Merchandising and inventory.</h2>
+<p class="intro"><span class="ch-pill">Chapters 6–7</span> Say the definition out loud, then tap the card to check yourself.</p>
+
+<div class="deck-tools"><button class="btn ghost flip-all" type="button">Reveal all</button><button class="btn ghost shuffle" type="button">Shuffle</button><span class="deck-count"><b class="seen">0</b> of 5 checked</span></div>
+<div class="deck"><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Cost of goods sold</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Cost of goods sold</span><span class="d">The cost of the merchandise sold to customers during the period.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Gross profit</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Gross profit</span><span class="d">Net sales minus cost of goods sold: what is left to cover operating expenses.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Sales returns and allowances</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Sales returns and allowances</span><span class="d">When goods are returned by customers or price reductions are given to them.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Inventory cost flow assumption</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Inventory cost flow assumption</span><span class="d">A method (FIFO, LIFO, weighted average) for deciding which costs go to cost of goods sold and which stay in inventory.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Inventory turnover</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Inventory turnover</span><span class="d">How many times inventory is sold during the year. Higher is better.</span></span></button></div></section><section class="page" id="terms-chapter-8" data-label="Chapter 8 · Receivables" data-group="Key terms" hidden>
+<p class="kicker">Key terms · Set 5 of 9</p>
+<h2>Receivables.</h2>
+<p class="intro"><span class="ch-pill">Chapter 8</span> Say the definition out loud, then tap the card to check yourself.</p>
+
+<div class="deck-tools"><button class="btn ghost flip-all" type="button">Reveal all</button><button class="btn ghost shuffle" type="button">Shuffle</button><span class="deck-count"><b class="seen">0</b> of 7 checked</span></div>
+<div class="deck"><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Allowance method</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Allowance method</span><span class="d">Estimates bad debts in the same period as the related sales and reports receivables at the amount expected to be collected. Required by GAAP.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Allowance for Uncollectible Accounts</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Allowance for Uncollectible Accounts</span><span class="d">A contra-asset account for the receivables the company estimates it will not collect.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Bad debt expense</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Bad debt expense</span><span class="d">The expense for estimated uncollectible receivables.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Write-off</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Write-off</span><span class="d">Removing a specific customer&#x27;s account once it is known to be uncollectible. Under the allowance method, it does not affect net income.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Aging method</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Aging method</span><span class="d">Estimates uncollectible accounts based on how long each receivable has been outstanding.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Net realizable value</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Net realizable value</span><span class="d">Accounts receivable minus the allowance: the amount expected to be collected.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Note receivable</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Note receivable</span><span class="d">A written promise from a customer or borrower to pay a set amount, usually with interest. Interest = Principal × Rate × Time.</span></span></button></div></section><section class="page" id="terms-chapter-9" data-label="Chapter 9 · Long-lived assets" data-group="Key terms" hidden>
+<p class="kicker">Key terms · Set 6 of 9</p>
+<h2>Long-lived assets.</h2>
+<p class="intro"><span class="ch-pill">Chapter 9</span> Say the definition out loud, then tap the card to check yourself.</p>
+
+<div class="deck-tools"><button class="btn ghost flip-all" type="button">Reveal all</button><button class="btn ghost shuffle" type="button">Shuffle</button><span class="deck-count"><b class="seen">0</b> of 11 checked</span></div>
+<div class="deck"><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Capitalize</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Capitalize</span><span class="d">Record a cost as an asset because it benefits future periods (purchase price, freight, installation).</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Ordinary repairs</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Ordinary repairs</span><span class="d">Routine maintenance costs that are expensed as incurred.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Depreciation</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Depreciation</span><span class="d">Allocating the cost of a long-lived tangible asset over the periods in which it is used. It is not a measure of market value.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Accumulated depreciation</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Accumulated depreciation</span><span class="d">Total depreciation recorded on an asset since it was acquired; a contra-asset.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Residual value / useful life</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Residual value / useful life</span><span class="d">The expected value of an asset at the end of its use, and how long the company expects to use it.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Straight-line method</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Straight-line method</span><span class="d">(Cost − Residual value) ÷ Useful life; the same expense every year.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Book value</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Book value</span><span class="d">Cost minus accumulated depreciation.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Gain or loss on disposal</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Gain or loss on disposal</span><span class="d">The difference between the cash received for an asset and its book value.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Intangible asset / amortization</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Intangible asset / amortization</span><span class="d">A long-lived asset with no physical form (patent, copyright), and the allocation of its cost over its useful life.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Goodwill</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Goodwill</span><span class="d">The excess of the price paid for a company over the fair value of its identifiable net assets. Not amortized.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Impairment</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Impairment</span><span class="d">A write-down when an asset&#x27;s value falls below its book value.</span></span></button></div></section><section class="page" id="terms-chapter-10" data-label="Chapter 10 · Liabilities" data-group="Key terms" hidden>
+<p class="kicker">Key terms · Set 7 of 9</p>
+<h2>Liabilities.</h2>
+<p class="intro"><span class="ch-pill">Chapter 10</span> Say the definition out loud, then tap the card to check yourself.</p>
+
+<div class="deck-tools"><button class="btn ghost flip-all" type="button">Reveal all</button><button class="btn ghost shuffle" type="button">Shuffle</button><span class="deck-count"><b class="seen">0</b> of 11 checked</span></div>
+<div class="deck"><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Current liability</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Current liability</span><span class="d">An obligation that will be paid within one year (or the operating cycle) using current assets.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Note payable</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Note payable</span><span class="d">A written promise to repay a borrowed amount, usually with interest.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Current portion of long-term debt</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Current portion of long-term debt</span><span class="d">The part of a long-term debt due within the next year; reported as a current liability.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Bonds payable</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Bonds payable</span><span class="d">Long-term debt sold to investors; the company repays the face value at maturity and pays interest along the way.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Face value / stated rate / market rate</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Face value / stated rate / market rate</span><span class="d">The amount repaid at maturity; the interest rate printed on the bond; the rate investors demand when the bond is sold.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Discount on bonds payable</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Discount on bonds payable</span><span class="d">Face value minus issue price. Bonds sell at a discount when the stated rate is below the market rate.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Premium on bonds payable</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Premium on bonds payable</span><span class="d">Issue price minus face value. Bonds sell at a premium when the stated rate is above the market rate.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Contingent liability</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Contingent liability</span><span class="d">A potential liability that depends on a future event, such as a lawsuit. Record it if probable and estimable; disclose it if reasonably possible.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Current ratio</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Current ratio</span><span class="d">Measures the ability to pay short-term obligations.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Debt-to-assets ratio</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Debt-to-assets ratio</span><span class="d">Shows how much of the assets are financed by creditors.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Times interest earned ratio</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Times interest earned ratio</span><span class="d">Shows how many times earnings cover interest.</span></span></button></div></section><section class="page" id="terms-chapter-11" data-label="Chapter 11 · Stockholders&#x27; equity" data-group="Key terms" hidden>
+<p class="kicker">Key terms · Set 8 of 9</p>
+<h2>Stockholders&#x27; equity.</h2>
+<p class="intro"><span class="ch-pill">Chapter 11</span> Say the definition out loud, then tap the card to check yourself.</p>
+
+<div class="deck-tools"><button class="btn ghost flip-all" type="button">Reveal all</button><button class="btn ghost shuffle" type="button">Shuffle</button><span class="deck-count"><b class="seen">0</b> of 10 checked</span></div>
+<div class="deck"><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Authorized shares</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Authorized shares</span><span class="d">The maximum number of shares a corporation may issue, as stated in its charter.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Issued shares</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Issued shares</span><span class="d">Shares the corporation has sold or given to stockholders.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Outstanding shares</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Outstanding shares</span><span class="d">Issued shares currently held by stockholders (issued minus treasury shares).</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Par value</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Par value</span><span class="d">A small legal value assigned to each share; Common Stock is recorded at par.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Additional paid-in capital</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Additional paid-in capital</span><span class="d">The amount received for stock above its par value.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Treasury stock</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Treasury stock</span><span class="d">A company&#x27;s own shares that it issued and later bought back. A contra-equity account, often held to reissue to employees.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Declaration, record, and payment dates</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Declaration, record, and payment dates</span><span class="d">The date the board declares a dividend (a liability is recorded), the date that sets who receives it, and the date cash is paid.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Dividends payable</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Dividends payable</span><span class="d">The liability for a cash dividend that has been declared but not yet paid.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Stock dividend</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Stock dividend</span><span class="d">A distribution of additional shares to existing stockholders in proportion to the shares they own.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Stock split</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Stock split</span><span class="d">Increases the number of shares and cuts the par value per share; often done to lower the market price per share. Total equity does not change.</span></span></button></div></section><section class="page" id="terms-chapter-12" data-label="Chapter 12 · The statement of cash flows" data-group="Key terms" hidden>
+<p class="kicker">Key terms · Set 9 of 9</p>
+<h2>The statement of cash flows.</h2>
+<p class="intro"><span class="ch-pill">Chapter 12</span> Say the definition out loud, then tap the card to check yourself.</p>
+
+<div class="deck-tools"><button class="btn ghost flip-all" type="button">Reveal all</button><button class="btn ghost shuffle" type="button">Shuffle</button><span class="deck-count"><b class="seen">0</b> of 4 checked</span></div>
+<div class="deck"><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Statement of cash flows</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Statement of cash flows</span><span class="d">Reports cash receipts and payments classified as operating, investing, and financing activities.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Operating activities</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Operating activities</span><span class="d">Cash flows from day-to-day business: collecting from customers, paying suppliers, employees, interest, and taxes.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Investing activities</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Investing activities</span><span class="d">Cash flows from buying and selling long-term assets and investments, and from making or collecting loans to others.</span></span></button><button type="button" class="flash" aria-pressed="false"><span class="face front"><span class="t">Financing activities</span><span class="hint">Tap to reveal</span></span><span class="face back"><span class="t2">Financing activities</span><span class="d">Cash flows with owners and lenders: issuing or buying back stock, paying dividends, borrowing and repaying principal.</span></span></button></div></section><section class="page" id="mc-chapters-1-5" data-label="Chapters 1–5 (questions 1–5)" data-group="Multiple choice" hidden>
+<p class="kicker">Multiple choice · Set 1 of 3</p>
+<h2>What is it, and why?</h2>
+<p class="intro"><span class="ch-pill">Chapters 1–5</span> Tap an answer to check it. Your score follows you through all 18 questions.</p>
+<div class="counts"><div><span>On the exam</span><b>20 questions, 1 pt. each</b></div><div><span>In this primer</span><b>18 questions in 3 sets</b></div></div><div class="mc-grid"><article class="card mcq" data-answer="C"><p class="qnum">Question 1</p><h4>What is the purpose of a trial balance?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>To report the company&#x27;s financial position to investors</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>To close the temporary accounts</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">C</span><span>To check that total debits equal total credits</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>To record adjusting entries</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="B"><p class="qnum">Question 2</p><h4>Why is Deferred Revenue reported as a liability?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>The company has already earned it.</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">B</span><span>The company owes goods or services to the customer.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>The company must repay it with interest.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>It reduces net income.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="D"><p class="qnum">Question 3</p><h4>What does a contra-asset account do?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>It records assets the company plans to buy.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>It increases the reported value of an asset.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>It replaces the asset account when the asset is sold.</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">D</span><span>It reduces the reported value of a related asset.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="A"><p class="qnum">Question 4</p><h4>Why does a company record wages its employees earned at year-end, even though they will be paid in January?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="1"><span class="key">A</span><span>The expense was incurred this year, when the work was done.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>Cash must be set aside for payroll.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>Wages are always recorded when paid.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>It reduces the company&#x27;s income taxes.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="B"><p class="qnum">Question 5</p><h4>Why should employees who handle cash be required to take their vacations?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>It lowers payroll costs.</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">B</span><span>Someone else does their job while they are away, which can uncover errors or fraud.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>It keeps the bank reconciliation up to date.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>GAAP requires vacations for all accounting staff.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article></div></section><section class="page" id="mc-chapters-6-9" data-label="Chapters 6–9 (questions 6–11)" data-group="Multiple choice" hidden>
+<p class="kicker">Multiple choice · Set 2 of 3</p>
+<h2>What is it, and why?</h2>
+<p class="intro"><span class="ch-pill">Chapters 6–9</span> Tap an answer to check it. Your score follows you through all 18 questions.</p>
+<div class="mc-grid"><article class="card mcq" data-answer="C"><p class="qnum">Question 6</p><h4>Why do companies that use a perpetual inventory system still count their inventory?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>To calculate the year&#x27;s sales revenue</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>Because GAAP does not allow perpetual systems</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">C</span><span>To find shrinkage from theft, damage, or errors</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>To decide which cost flow method to use</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="B"><p class="qnum">Question 7</p><h4>Why does a multi-step income statement report gross profit separately?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>To show cash collected from customers</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">B</span><span>To show how much sales exceed the cost of the merchandise sold</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>To include gains and losses with revenue</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>Because income tax is based on gross profit</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="D"><p class="qnum">Question 8</p><h4>Why is Sales Returns and Allowances recorded in its own account instead of directly reducing Sales Revenue?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>It is an expense, not a contra-revenue.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>It increases gross profit.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>It is required only for cash sales.</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">D</span><span>It lets managers see how much is being returned or discounted.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="A"><p class="qnum">Question 9</p><h4>Under the allowance method, why does writing off a specific account not affect bad debt expense?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="1"><span class="key">A</span><span>The expense was already recorded when uncollectible accounts were estimated.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>The customer may still pay.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>Write-offs are recorded as revenue reductions.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>Bad debt expense is recorded only at year-end.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="A"><p class="qnum">Question 10</p><h4>Why does a company record depreciation?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="1"><span class="key">A</span><span>To allocate the cost of an asset to the periods that benefit from using it</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>To report the asset at its current market value</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>To set aside cash to replace the asset</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>To reduce the company&#x27;s liabilities</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="D"><p class="qnum">Question 11</p><h4>Why are ordinary repairs expensed instead of capitalized?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>They are paid in cash.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>They increase the asset&#x27;s useful life.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>GAAP requires all costs under $1,000 to be expensed.</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">D</span><span>They keep the asset working and benefit only the current period.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article></div></section><section class="page" id="mc-chapters-10-12" data-label="Chapters 10–12 (questions 12–18)" data-group="Multiple choice" hidden>
+<p class="kicker">Multiple choice · Set 3 of 3</p>
+<h2>What is it, and why?</h2>
+<p class="intro"><span class="ch-pill">Chapters 10–12</span> Tap an answer to check it. Your score follows you through all 18 questions.</p>
+<div class="mc-grid"><article class="card mcq" data-answer="A"><p class="qnum">Question 12</p><h4>Why is the current portion of long-term debt reported as a current liability?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="1"><span class="key">A</span><span>That part of the debt is due within the next year.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>The interest rate has changed.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>The lender has asked for early repayment.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>It was borrowed during the current year.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="C"><p class="qnum">Question 13</p><h4>A bond&#x27;s stated interest rate determines:</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>the price investors pay for the bond.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>the bond&#x27;s maturity date.</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">C</span><span>the cash interest paid to bondholders each period.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>the market interest rate.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="C"><p class="qnum">Question 14</p><h4>Why might a company disclose a lawsuit in its notes even though it has not recorded a liability?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>Lawsuits are always recorded as expenses.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>Disclosure replaces the need for an audit.</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">C</span><span>Readers need to know about a reasonably possible loss that could affect the company.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>The lawsuit has already been settled.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="B"><p class="qnum">Question 15</p><h4>Why might a company choose to borrow rather than issue stock?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>Debt never has to be repaid.</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">B</span><span>Interest is tax deductible, and existing owners keep control.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>Interest payments are optional.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>Borrowing increases stockholders&#x27; equity.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="D"><p class="qnum">Question 16</p><h4>Why does a stock dividend not change total stockholders&#x27; equity?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>It is paid with cash.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>It is recorded as an expense.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>It increases liabilities by the same amount.</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">D</span><span>It moves amounts between equity accounts, and no assets leave the company.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="A"><p class="qnum">Question 17</p><h4>Why is treasury stock reported as a reduction of stockholders&#x27; equity instead of an asset?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="1"><span class="key">A</span><span>Buying back its own shares returns resources to stockholders; a company cannot own itself</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>Treasury stock earns interest like an investment</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">C</span><span>Treasury stock must be sold within one year</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>GAAP requires all stock to be reported as a liability</span></button></li></ol><p class="feedback" aria-live="polite"></p></article><article class="card mcq" data-answer="C"><p class="qnum">Question 18</p><h4>Why is cash paid for interest an operating activity, while repaying loan principal is a financing activity?</h4><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="key">A</span><span>Interest is paid more often than principal.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">B</span><span>Principal is always larger than interest.</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="key">C</span><span>Interest is an expense included in net income; repaying principal returns the amount borrowed.</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="key">D</span><span>Interest is paid to stockholders.</span></button></li></ol><p class="feedback" aria-live="polite"></p></article></div></section><section class="page" id="je-1" data-label="Journal entries 1–4" data-group="Journal entries" hidden>
+<p class="kicker">Journal entries · Page 1 of 4</p>
+<h2>Record it, then check it.</h2>
+<p class="intro">Write each entry on paper first. Then reveal it and compare account by account.</p>
+<div class="counts"><div><span>On the exam</span><b>12 journal entries, 3 pts. each</b></div><div><span>In this primer</span><b>16 entries</b></div></div><div class="card co-card"><h3>Pinecrest Supply Co. · 2026</h3><p>A retailer that uses a perpetual inventory system and the allowance method for uncollectible accounts. Debits first, credits indented. Show your work for interest, gains, and losses.</p></div><div class="je-tools"><button class="btn ghost reveal-all" type="button">Reveal all on this page</button></div><div class="je-grid"><article class="card je-card"><div class="je-top"><span class="je-n">1</span><span class="date">January 2</span></div><p class="je-text">Issued 10,000 shares of $1 par value common stock for $6 per share in cash.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Cash (10,000 × $6)</td><td class="amt">60,000</td><td class="amt"></td></tr><tr><td class="acct cr">Common Stock (10,000 × $1 par)</td><td class="amt"></td><td class="amt">10,000</td></tr><tr><td class="acct cr">Additional Paid-in Capital</td><td class="amt"></td><td class="amt">50,000</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article><article class="card je-card"><div class="je-top"><span class="je-n">2</span><span class="date">January 5</span></div><p class="je-text">Purchased equipment for $24,000, paying $4,000 cash and signing an 8% note payable for the rest.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Equipment</td><td class="amt">24,000</td><td class="amt"></td></tr><tr><td class="acct cr">Cash</td><td class="amt"></td><td class="amt">4,000</td></tr><tr><td class="acct cr">Notes Payable</td><td class="amt"></td><td class="amt">20,000</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article><article class="card je-card"><div class="je-top"><span class="je-n">3</span><span class="date">March 1</span></div><p class="je-text">Paid $9,000 cash for 12 months of rent in advance, beginning March 1.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Prepaid Rent</td><td class="amt">9,000</td><td class="amt"></td></tr><tr><td class="acct cr">Cash</td><td class="amt"></td><td class="amt">9,000</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article><article class="card je-card"><div class="je-top"><span class="je-n">4</span><span class="date">April 3</span></div><p class="je-text">Purchased $15,000 of merchandise inventory on account.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Inventory</td><td class="amt">15,000</td><td class="amt"></td></tr><tr><td class="acct cr">Accounts Payable</td><td class="amt"></td><td class="amt">15,000</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article></div></section><section class="page" id="je-2" data-label="Journal entries 5–8" data-group="Journal entries" hidden>
+<p class="kicker">Journal entries · Page 2 of 4</p>
+<h2>Record it, then check it.</h2>
+<p class="intro">Write each entry on paper first. Then reveal it and compare account by account.</p>
+<div class="je-tools"><button class="btn ghost reveal-all" type="button">Reveal all on this page</button></div><div class="je-grid"><article class="card je-card"><div class="je-top"><span class="je-n">5</span><span class="date">April 18</span></div><p class="je-text">Sold merchandise on account for $10,000. The merchandise cost $6,500.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Accounts Receivable</td><td class="amt">10,000</td><td class="amt"></td></tr><tr><td class="acct cr">Sales Revenue</td><td class="amt"></td><td class="amt">10,000</td></tr><tr><td class="acct">Cost of Goods Sold</td><td class="amt">6,500</td><td class="amt"></td></tr><tr><td class="acct cr">Inventory</td><td class="amt"></td><td class="amt">6,500</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article><article class="card je-card"><div class="je-top"><span class="je-n">6</span><span class="date">May 3</span></div><p class="je-text">Paid the supplier the $15,000 owed from April 3.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Accounts Payable</td><td class="amt">15,000</td><td class="amt"></td></tr><tr><td class="acct cr">Cash</td><td class="amt"></td><td class="amt">15,000</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article><article class="card je-card"><div class="je-top"><span class="je-n">7</span><span class="date">June 10</span></div><p class="je-text">Received $4,000 cash from a customer for goods to be delivered in October.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Cash</td><td class="amt">4,000</td><td class="amt"></td></tr><tr><td class="acct cr">Deferred Revenue</td><td class="amt"></td><td class="amt">4,000</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article><article class="card je-card"><div class="je-top"><span class="je-n">8</span><span class="date">June 30</span></div><p class="je-text">The bank reconciliation showed a $30 bank service fee that has not been recorded.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Bank Fee Expense</td><td class="amt">30</td><td class="amt"></td></tr><tr><td class="acct cr">Cash</td><td class="amt"></td><td class="amt">30</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article></div></section><section class="page" id="je-3" data-label="Journal entries 9–12" data-group="Journal entries" hidden>
+<p class="kicker">Journal entries · Page 3 of 4</p>
+<h2>Record it, then check it.</h2>
+<p class="intro">Write each entry on paper first. Then reveal it and compare account by account.</p>
+<div class="je-tools"><button class="btn ghost reveal-all" type="button">Reveal all on this page</button></div><div class="je-grid"><article class="card je-card"><div class="je-top"><span class="je-n">9</span><span class="date">August 20</span></div><p class="je-text">Sold equipment for $2,000 cash. It originally cost $8,000 and had $5,500 of accumulated depreciation.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Cash</td><td class="amt">2,000</td><td class="amt"></td></tr><tr><td class="acct">Accumulated Depreciation</td><td class="amt">5,500</td><td class="amt"></td></tr><tr><td class="acct">Loss on Disposal (book value $2,500 − $2,000)</td><td class="amt">500</td><td class="amt"></td></tr><tr><td class="acct cr">Equipment</td><td class="amt"></td><td class="amt">8,000</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article><article class="card je-card"><div class="je-top"><span class="je-n">10</span><span class="date">October 12</span></div><p class="je-text">Wrote off a $600 account receivable from a customer who declared bankruptcy.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Allowance for Uncollectible Accounts</td><td class="amt">600</td><td class="amt"></td></tr><tr><td class="acct cr">Accounts Receivable</td><td class="amt"></td><td class="amt">600</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article><article class="card je-card"><div class="je-top"><span class="je-n">11</span><span class="date">November 30</span></div><p class="je-text">Declared a $3,000 cash dividend, payable in January.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Dividends</td><td class="amt">3,000</td><td class="amt"></td></tr><tr><td class="acct cr">Dividends Payable</td><td class="amt"></td><td class="amt">3,000</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article><article class="card je-card"><div class="je-top"><span class="je-n">12</span><span class="date">December 31</span></div><p class="je-text">Adjusting entry: the aging of receivables shows $1,800 is expected to be uncollectible. Before adjustment, the allowance has a $300 credit balance.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Bad Debt Expense ($1,800 − $300)</td><td class="amt">1,500</td><td class="amt"></td></tr><tr><td class="acct cr">Allowance for Uncollectible Accounts</td><td class="amt"></td><td class="amt">1,500</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article></div></section><section class="page" id="je-4" data-label="Journal entries 13–16" data-group="Journal entries" hidden>
+<p class="kicker">Journal entries · Page 4 of 4</p>
+<h2>Record it, then check it.</h2>
+<p class="intro">Write each entry on paper first. Then reveal it and compare account by account.</p>
+<div class="je-tools"><button class="btn ghost reveal-all" type="button">Reveal all on this page</button></div><div class="je-grid"><article class="card je-card"><div class="je-top"><span class="je-n">13</span><span class="date">December 31</span></div><p class="je-text">Adjusting entry: recorded rent used since March 1.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Rent Expense ($9,000 × 10/12)</td><td class="amt">7,500</td><td class="amt"></td></tr><tr><td class="acct cr">Prepaid Rent</td><td class="amt"></td><td class="amt">7,500</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article><article class="card je-card"><div class="je-top"><span class="je-n">14</span><span class="date">December 31</span></div><p class="je-text">Adjusting entry: recorded $2,400 of depreciation on equipment.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Depreciation Expense</td><td class="amt">2,400</td><td class="amt"></td></tr><tr><td class="acct cr">Accumulated Depreciation</td><td class="amt"></td><td class="amt">2,400</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article><article class="card je-card"><div class="je-top"><span class="je-n">15</span><span class="date">December 31</span></div><p class="je-text">Adjusting entry: employees earned $1,200 of wages that will be paid in January.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Wages Expense</td><td class="amt">1,200</td><td class="amt"></td></tr><tr><td class="acct cr">Wages Payable</td><td class="amt"></td><td class="amt">1,200</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article><article class="card je-card"><div class="je-top"><span class="je-n">16</span><span class="date">December 31</span></div><p class="je-text">Adjusting entry: recorded a full year of interest on the January 5 note payable.</p><div class="reveal-wrap"><div class="cover"><span>Work it on paper, then reveal.</span></div><div class="answer"><table class="ledger mini"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td class="acct">Interest Expense ($20,000 × 8%)</td><td class="amt">1,600</td><td class="amt"></td></tr><tr><td class="acct cr">Interest Payable</td><td class="amt"></td><td class="amt">1,600</td></tr></tbody></table></div></div><button type="button" class="btn primary reveal-btn" aria-expanded="false">Reveal entry</button></article></div></section><section class="page" id="cash-flows" data-label="Classify the cash flows" data-group="Cash flows" hidden>
+<p class="kicker">Cash flows</p>
+<h2>Classify the cash flows.</h2>
+<p class="intro">Pick the activity, then whether the item increases (+) or decreases (−) cash. Items with no cash involved get N and None (no effect on cash).</p>
+<div class="counts"><div><span>On the exam</span><b>10 items, 1 pt. each</b></div><div><span>In this primer</span><b>10 items</b></div></div>
+<div class="card"><p class="legend"><span><b>O</b> Operating</span><span><b>I</b> Investing</span><span><b>F</b> Financing</span><span><b>N</b> Not reported (no cash involved)</span><span><b>+</b> Increases cash</span><span><b>−</b> Decreases cash</span><span><b>None</b> No effect on cash</span></p>
+<ul class="cf-list"><li class="cf" data-answer="O" data-su="-"><span class="cf-num">1</span><span class="cf-text">Cash paid to employees for wages</span><span class="segmented act" role="group" aria-label="Activity"><button type="button" class="seg" data-v="O" aria-pressed="false">O</button><button type="button" class="seg" data-v="I" aria-pressed="false">I</button><button type="button" class="seg" data-v="F" aria-pressed="false">F</button><button type="button" class="seg" data-v="N" aria-pressed="false">N</button></span><span class="segmented su" role="group" aria-label="Effect on cash"><button type="button" class="seg" data-v="+" aria-pressed="false">+</button><button type="button" class="seg" data-v="-" aria-pressed="false">−</button><button type="button" class="seg" data-v="0" aria-pressed="false">None</button></span><span class="cf-result"></span></li><li class="cf" data-answer="O" data-su="+"><span class="cf-num">2</span><span class="cf-text">Interest received on a note receivable</span><span class="segmented act" role="group" aria-label="Activity"><button type="button" class="seg" data-v="O" aria-pressed="false">O</button><button type="button" class="seg" data-v="I" aria-pressed="false">I</button><button type="button" class="seg" data-v="F" aria-pressed="false">F</button><button type="button" class="seg" data-v="N" aria-pressed="false">N</button></span><span class="segmented su" role="group" aria-label="Effect on cash"><button type="button" class="seg" data-v="+" aria-pressed="false">+</button><button type="button" class="seg" data-v="-" aria-pressed="false">−</button><button type="button" class="seg" data-v="0" aria-pressed="false">None</button></span><span class="cf-result"></span></li><li class="cf" data-answer="I" data-su="-"><span class="cf-num">3</span><span class="cf-text">Purchase of land for cash</span><span class="segmented act" role="group" aria-label="Activity"><button type="button" class="seg" data-v="O" aria-pressed="false">O</button><button type="button" class="seg" data-v="I" aria-pressed="false">I</button><button type="button" class="seg" data-v="F" aria-pressed="false">F</button><button type="button" class="seg" data-v="N" aria-pressed="false">N</button></span><span class="segmented su" role="group" aria-label="Effect on cash"><button type="button" class="seg" data-v="+" aria-pressed="false">+</button><button type="button" class="seg" data-v="-" aria-pressed="false">−</button><button type="button" class="seg" data-v="0" aria-pressed="false">None</button></span><span class="cf-result"></span></li><li class="cf" data-answer="I" data-su="+"><span class="cf-num">4</span><span class="cf-text">Collection of the principal on a loan made to another company</span><span class="segmented act" role="group" aria-label="Activity"><button type="button" class="seg" data-v="O" aria-pressed="false">O</button><button type="button" class="seg" data-v="I" aria-pressed="false">I</button><button type="button" class="seg" data-v="F" aria-pressed="false">F</button><button type="button" class="seg" data-v="N" aria-pressed="false">N</button></span><span class="segmented su" role="group" aria-label="Effect on cash"><button type="button" class="seg" data-v="+" aria-pressed="false">+</button><button type="button" class="seg" data-v="-" aria-pressed="false">−</button><button type="button" class="seg" data-v="0" aria-pressed="false">None</button></span><span class="cf-result"></span></li><li class="cf" data-answer="I" data-su="+"><span class="cf-num">5</span><span class="cf-text">Sale of a delivery truck for cash</span><span class="segmented act" role="group" aria-label="Activity"><button type="button" class="seg" data-v="O" aria-pressed="false">O</button><button type="button" class="seg" data-v="I" aria-pressed="false">I</button><button type="button" class="seg" data-v="F" aria-pressed="false">F</button><button type="button" class="seg" data-v="N" aria-pressed="false">N</button></span><span class="segmented su" role="group" aria-label="Effect on cash"><button type="button" class="seg" data-v="+" aria-pressed="false">+</button><button type="button" class="seg" data-v="-" aria-pressed="false">−</button><button type="button" class="seg" data-v="0" aria-pressed="false">None</button></span><span class="cf-result"></span></li><li class="cf" data-answer="F" data-su="+"><span class="cf-num">6</span><span class="cf-text">Cash received from issuing bonds</span><span class="segmented act" role="group" aria-label="Activity"><button type="button" class="seg" data-v="O" aria-pressed="false">O</button><button type="button" class="seg" data-v="I" aria-pressed="false">I</button><button type="button" class="seg" data-v="F" aria-pressed="false">F</button><button type="button" class="seg" data-v="N" aria-pressed="false">N</button></span><span class="segmented su" role="group" aria-label="Effect on cash"><button type="button" class="seg" data-v="+" aria-pressed="false">+</button><button type="button" class="seg" data-v="-" aria-pressed="false">−</button><button type="button" class="seg" data-v="0" aria-pressed="false">None</button></span><span class="cf-result"></span></li><li class="cf" data-answer="F" data-su="-"><span class="cf-num">7</span><span class="cf-text">Purchase of treasury stock</span><span class="segmented act" role="group" aria-label="Activity"><button type="button" class="seg" data-v="O" aria-pressed="false">O</button><button type="button" class="seg" data-v="I" aria-pressed="false">I</button><button type="button" class="seg" data-v="F" aria-pressed="false">F</button><button type="button" class="seg" data-v="N" aria-pressed="false">N</button></span><span class="segmented su" role="group" aria-label="Effect on cash"><button type="button" class="seg" data-v="+" aria-pressed="false">+</button><button type="button" class="seg" data-v="-" aria-pressed="false">−</button><button type="button" class="seg" data-v="0" aria-pressed="false">None</button></span><span class="cf-result"></span></li><li class="cf" data-answer="F" data-su="-"><span class="cf-num">8</span><span class="cf-text">Repayment of the principal on a bank loan</span><span class="segmented act" role="group" aria-label="Activity"><button type="button" class="seg" data-v="O" aria-pressed="false">O</button><button type="button" class="seg" data-v="I" aria-pressed="false">I</button><button type="button" class="seg" data-v="F" aria-pressed="false">F</button><button type="button" class="seg" data-v="N" aria-pressed="false">N</button></span><span class="segmented su" role="group" aria-label="Effect on cash"><button type="button" class="seg" data-v="+" aria-pressed="false">+</button><button type="button" class="seg" data-v="-" aria-pressed="false">−</button><button type="button" class="seg" data-v="0" aria-pressed="false">None</button></span><span class="cf-result"></span></li><li class="cf" data-answer="O" data-su="-"><span class="cf-num">9</span><span class="cf-text">Cash paid for rent</span><span class="segmented act" role="group" aria-label="Activity"><button type="button" class="seg" data-v="O" aria-pressed="false">O</button><button type="button" class="seg" data-v="I" aria-pressed="false">I</button><button type="button" class="seg" data-v="F" aria-pressed="false">F</button><button type="button" class="seg" data-v="N" aria-pressed="false">N</button></span><span class="segmented su" role="group" aria-label="Effect on cash"><button type="button" class="seg" data-v="+" aria-pressed="false">+</button><button type="button" class="seg" data-v="-" aria-pressed="false">−</button><button type="button" class="seg" data-v="0" aria-pressed="false">None</button></span><span class="cf-result"></span></li><li class="cf" data-answer="N" data-su="0"><span class="cf-num">10</span><span class="cf-text">Acquiring land by issuing shares of common stock</span><span class="segmented act" role="group" aria-label="Activity"><button type="button" class="seg" data-v="O" aria-pressed="false">O</button><button type="button" class="seg" data-v="I" aria-pressed="false">I</button><button type="button" class="seg" data-v="F" aria-pressed="false">F</button><button type="button" class="seg" data-v="N" aria-pressed="false">N</button></span><span class="segmented su" role="group" aria-label="Effect on cash"><button type="button" class="seg" data-v="+" aria-pressed="false">+</button><button type="button" class="seg" data-v="-" aria-pressed="false">−</button><button type="button" class="seg" data-v="0" aria-pressed="false">None</button></span><span class="cf-result"></span></li></ul>
+<div class="score"><button class="btn primary" id="cf-check" type="button">Check answers</button><button class="btn ghost" id="cf-reset" type="button">Reset</button><span class="score-text" id="cf-score"></span></div></div></section><section class="page" id="financial-statements" data-label="Financial statements" data-group="Financial statements" hidden>
+<p class="kicker">Financial statements</p>
+<h2>Build the statements.</h2>
+<p class="intro">From Lakeview Consulting's adjusted trial balance, prepare (a) an income statement, (b) a statement of retained earnings, and (c) a classified balance sheet. Lakeview did not issue any stock during 2026.</p>
+<div class="counts"><div><span>On the exam</span><b>3 statements, 12-account trial balance, 20 pts.</b></div><div><span>In this primer</span><b>3 statements, 12-account trial balance</b></div></div>
+<div class="fs-grid"><div class="card"><div class="atb-head"><strong>Lakeview Consulting, Inc.</strong>Adjusted Trial Balance · December 31, 2026</div><div class="table-wrap"><table class="ledger"><thead><tr><th>Account</th><th class="amt">Debit</th><th class="amt">Credit</th></tr></thead><tbody><tr><td>Cash</td><td class="amt">$38,000</td><td class="amt"></td></tr><tr><td>Accounts Receivable</td><td class="amt">15,000</td><td class="amt"></td></tr><tr><td>Equipment</td><td class="amt">64,000</td><td class="amt"></td></tr><tr><td>Accumulated Depreciation</td><td class="amt"></td><td class="amt">$16,000</td></tr><tr><td>Deferred Revenue</td><td class="amt"></td><td class="amt">5,000</td></tr><tr><td>Notes Payable (due 2029)</td><td class="amt"></td><td class="amt">25,000</td></tr><tr><td>Common Stock</td><td class="amt"></td><td class="amt">30,000</td></tr><tr><td>Retained Earnings, January 1, 2026</td><td class="amt"></td><td class="amt">12,000</td></tr><tr><td>Dividends</td><td class="amt">4,000</td><td class="amt"></td></tr><tr><td>Service Revenue</td><td class="amt"></td><td class="amt">88,000</td></tr><tr><td>Salaries Expense</td><td class="amt">49,000</td><td class="amt"></td></tr><tr><td>Depreciation Expense</td><td class="amt">6,000</td><td class="amt"></td></tr><tr class="total"><td>Totals</td><td class="amt">$176,000</td><td class="amt">$176,000</td></tr></tbody></table></div></div>
+<div class="card"><h3 style="margin-bottom:14px">Tips</h3><ul class="tips"><li>The income statement uses only revenue and expense accounts. Dividends are not an expense.</li><li>Net income flows into the statement of retained earnings, and ending retained earnings flows into the balance sheet.</li><li>Show Equipment minus Accumulated Depreciation on the balance sheet.</li><li>Separate current from long-term liabilities, and check that the balance sheet balances.</li></ul></div></div>
+<div class="fs-reveal"><button class="btn primary" id="fs-btn" type="button" aria-expanded="false">Reveal the statements</button></div>
+<div class="fs-answer" id="fs-answer" hidden><p class="links-note"><i></i>Gold amounts carry from one statement to the next.</p><div class="stmts" id="stmts"><div class="stmt "><div class="stmt-head"><strong>Lakeview Consulting, Inc.</strong><span>Income Statement</span><span>For the Year Ended December 31, 2026</span></div><table class="ledger plain"><tbody><tr class=""><td>Service Revenue</td><td class="amt"></td><td class="amt">$88,000</td></tr><tr class="ind"><td>Salaries Expense</td><td class="amt">$49,000</td><td class="amt"></td></tr><tr class="ind"><td>Depreciation Expense</td><td class="amt">6,000</td><td class="amt"></td></tr><tr class="sub"><td>Total Expenses</td><td class="amt"></td><td class="amt">55,000</td></tr><tr class="total link" id="ni-src"><td>Net Income</td><td class="amt"></td><td class="amt">$33,000</td></tr></tbody></table></div><div class="stmt "><div class="stmt-head"><strong>Lakeview Consulting, Inc.</strong><span>Statement of Retained Earnings</span><span>For the Year Ended December 31, 2026</span></div><table class="ledger plain"><tbody><tr class=""><td>Retained Earnings, January 1, 2026</td><td class="amt"></td><td class="amt">$12,000</td></tr><tr class="link" id="ni-dst"><td>Add: Net Income</td><td class="amt"></td><td class="amt">33,000</td></tr><tr class=""><td>Less: Dividends</td><td class="amt"></td><td class="amt">(4,000)</td></tr><tr class="total link" id="re-src"><td>Retained Earnings, December 31, 2026</td><td class="amt"></td><td class="amt">$41,000</td></tr></tbody></table></div><div class="stmt bs"><div class="stmt-head"><strong>Lakeview Consulting, Inc.</strong><span>Classified Balance Sheet</span><span>December 31, 2026</span></div><table class="ledger plain"><tbody><tr class="head"><td>Current assets</td><td class="amt"></td><td class="amt"></td></tr><tr class="ind"><td>Cash</td><td class="amt">$38,000</td><td class="amt"></td></tr><tr class="ind"><td>Accounts Receivable</td><td class="amt">15,000</td><td class="amt"></td></tr><tr class="sub"><td>Total current assets</td><td class="amt"></td><td class="amt">$53,000</td></tr><tr class=""><td>Equipment</td><td class="amt">64,000</td><td class="amt"></td></tr><tr class="ind"><td>Less: Accumulated Depreciation</td><td class="amt">(16,000)</td><td class="amt"></td></tr><tr class="sub"><td>Equipment, net</td><td class="amt"></td><td class="amt">48,000</td></tr><tr class="total"><td>Total Assets</td><td class="amt"></td><td class="amt">$101,000</td></tr><tr class="head"><td>Current liabilities</td><td class="amt"></td><td class="amt"></td></tr><tr class="ind"><td>Deferred Revenue</td><td class="amt"></td><td class="amt">$5,000</td></tr><tr class="head"><td>Long-term liabilities</td><td class="amt"></td><td class="amt"></td></tr><tr class="ind"><td>Notes Payable (due 2029)</td><td class="amt"></td><td class="amt">25,000</td></tr><tr class="sub"><td>Total Liabilities</td><td class="amt"></td><td class="amt">30,000</td></tr><tr class="head"><td>Stockholders&#x27; equity</td><td class="amt"></td><td class="amt"></td></tr><tr class="ind"><td>Common Stock</td><td class="amt">30,000</td><td class="amt"></td></tr><tr class="ind link" id="re-dst"><td>Retained Earnings</td><td class="amt">41,000</td><td class="amt"></td></tr><tr class="sub"><td>Total Stockholders&#x27; Equity</td><td class="amt"></td><td class="amt">71,000</td></tr><tr class="total"><td>Total Liabilities and Stockholders&#x27; Equity</td><td class="amt"></td><td class="amt">$101,000</td></tr></tbody></table></div></div></div></section><section class="page" id="finish" data-label="You&#x27;re ready" data-group="Finish" hidden>
+<p class="kicker">Finish</p>
+<h2>Before exam day.</h2>
+<p class="intro">Here's how you did on the interactive parts of this primer.</p>
+<div class="finish-grid">
+  <div class="card stat-card"><span>Multiple choice</span><b id="fin-mc">—</b><small>questions answered correctly</small></div>
+  <div class="card stat-card"><span>Key terms</span><b id="fin-terms">—</b><small>flashcards checked</small></div>
+  <div class="card stat-card"><span>Journal entries</span><b id="fin-je">—</b><small>entries revealed</small></div>
+</div>
+<div class="card checklist"><h3>Checklist</h3><ul>
+  <li>Fill out your 3×5 index card (both sides).</li>
+  <li>Revisit any flashcard set where a definition didn't come to you right away.</li>
+  <li>Redo any journal entry you missed, without peeking.</li>
+  <li>Build the three statements again from the trial balance, start to finish.</li>
+</ul></div></section></main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" aria-label="Sections"><h3>Sections <button class="close" id="close" type="button" aria-label="Close">×</button></h3><ul><li class="mg"><span>Start</span><ol><li><a href="#welcome" data-go="welcome">Start here</a></li></ol></li><li class="mg"><span>Key terms</span><ol><li><a href="#terms-chapters-1-2" data-go="terms-chapters-1-2">Chapters 1–2 · The accounting system and the balance sheet</a></li><li><a href="#terms-chapters-3-4" data-go="terms-chapters-3-4">Chapters 3–4 · The income statement and adjustments</a></li><li><a href="#terms-chapter-5" data-go="terms-chapter-5">Chapter 5 · Fraud, internal control, and cash</a></li><li><a href="#terms-chapters-6-7" data-go="terms-chapters-6-7">Chapters 6–7 · Merchandising and inventory</a></li><li><a href="#terms-chapter-8" data-go="terms-chapter-8">Chapter 8 · Receivables</a></li><li><a href="#terms-chapter-9" data-go="terms-chapter-9">Chapter 9 · Long-lived assets</a></li><li><a href="#terms-chapter-10" data-go="terms-chapter-10">Chapter 10 · Liabilities</a></li><li><a href="#terms-chapter-11" data-go="terms-chapter-11">Chapter 11 · Stockholders&#x27; equity</a></li><li><a href="#terms-chapter-12" data-go="terms-chapter-12">Chapter 12 · The statement of cash flows</a></li></ol></li><li class="mg"><span>Multiple choice</span><ol><li><a href="#mc-chapters-1-5" data-go="mc-chapters-1-5">Chapters 1–5 (questions 1–5)</a></li><li><a href="#mc-chapters-6-9" data-go="mc-chapters-6-9">Chapters 6–9 (questions 6–11)</a></li><li><a href="#mc-chapters-10-12" data-go="mc-chapters-10-12">Chapters 10–12 (questions 12–18)</a></li></ol></li><li class="mg"><span>Journal entries</span><ol><li><a href="#je-1" data-go="je-1">Journal entries 1–4</a></li><li><a href="#je-2" data-go="je-2">Journal entries 5–8</a></li><li><a href="#je-3" data-go="je-3">Journal entries 9–12</a></li><li><a href="#je-4" data-go="je-4">Journal entries 13–16</a></li></ol></li><li class="mg"><span>Cash flows</span><ol><li><a href="#cash-flows" data-go="cash-flows">Classify the cash flows</a></li></ol></li><li class="mg"><span>Financial statements</span><ol><li><a href="#financial-statements" data-go="financial-statements">Financial statements</a></li></ol></li><li class="mg"><span>Finish</span><ol><li><a href="#finish" data-go="finish">You&#x27;re ready</a></li></ol></li></ul></aside>
+
+<nav class="dock" aria-label="Page navigation">
+  <div class="wrap">
+    <button class="btn ghost" id="prev" type="button"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Back</button>
+    <span class="count" id="count"></span>
+    <button class="btn primary" id="next" type="button">Next<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</nav>
+
+<script>
+{
+  const pages=[...document.querySelectorAll('section.page')];
+  const ids=pages.map(p=>p.id);
+  const where=document.getElementById('where'), count=document.getElementById('count');
+  const prev=document.getElementById('prev'), next=document.getElementById('next');
+  let cur=-1;
+  function show(i,dir){
+    i=Math.max(0,Math.min(pages.length-1,i));
+    if(i===cur) return;
+    if(cur>=0) pages[cur].hidden=true;
+    const p=pages[i]; p.hidden=false;
+    p.classList.remove('enter','back'); void p.offsetWidth; p.classList.add('enter'); if(dir<0) p.classList.add('back');
+    cur=i;
+    where.textContent=p.dataset.group+' · '+p.dataset.label;
+    document.querySelectorAll('.tick').forEach((t,k)=>{t.classList.toggle('done',k<i);t.classList.toggle('now',k===i);t.setAttribute('aria-current',k===i?'step':'false');});
+    document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active',s.dataset.group===p.dataset.group));
+    count.textContent=(i+1)+' of '+pages.length;
+    prev.disabled=i===0;
+    next.innerHTML=i===pages.length-1?'Start over':'Next<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+    document.querySelectorAll('.sheet a').forEach(a=>a.classList.toggle('current',a.dataset.go===p.id));
+    if(location.hash!=='#'+p.id){ try{history.replaceState(null,'','#'+p.id);}catch(e){} }
+    const top=document.querySelector('.bar').offsetTop;
+    if(window.scrollY>top) window.scrollTo({top:top,behavior:'instant' in window?'instant':'auto'});
+    if(p.id==='finish') finish();
+    if(p.id==='financial-statements') requestAnimationFrame(drawLinks);
+  }
+  prev.addEventListener('click',()=>show(cur-1,-1));
+  next.addEventListener('click',()=>show(cur===pages.length-1?0:cur+1,1));
+  document.addEventListener('keydown',e=>{
+    if(e.target.closest('input,textarea')||document.body.classList.contains('menu-open')) return;
+    if(e.key==='ArrowRight'){show(cur+1,1);} else if(e.key==='ArrowLeft'){show(cur-1,-1);}
+  });
+  window.addEventListener('hashchange',()=>{const i=ids.indexOf(location.hash.slice(1)); if(i>-1) show(i,i>cur?1:-1);});
+
+  document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{const i=ids.indexOf(b.dataset.jump); show(i,i>cur?1:-1);}));
+
+  // menu sheet
+  const body=document.body, mb=document.getElementById('menu-btn');
+  function menu(open){ body.classList.toggle('menu-open',open); mb.setAttribute('aria-expanded',open); }
+  mb.addEventListener('click',()=>menu(true));
+  document.getElementById('close').addEventListener('click',()=>menu(false));
+  document.getElementById('scrim').addEventListener('click',()=>menu(false));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') menu(false); });
+  document.querySelectorAll('.sheet a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); const i=ids.indexOf(a.dataset.go); menu(false); show(i,i>cur?1:-1);}));
+
+  // flashcards
+  function deckCount(page){ const n=page.querySelectorAll('.flash.seen').length, el=page.querySelector('.seen'); if(el) el.textContent=n; }
+  document.querySelectorAll('.flash').forEach(c=>c.addEventListener('click',()=>{
+    const on=c.getAttribute('aria-pressed')!=='true'; c.setAttribute('aria-pressed',on); if(on) c.classList.add('seen'); deckCount(c.closest('.page'));
+  }));
+  document.querySelectorAll('.flip-all').forEach(b=>b.addEventListener('click',()=>{
+    const page=b.closest('.page'), cards=[...page.querySelectorAll('.flash')], anyClosed=cards.some(c=>c.getAttribute('aria-pressed')!=='true');
+    cards.forEach(c=>{c.setAttribute('aria-pressed',anyClosed); if(anyClosed) c.classList.add('seen');});
+    b.textContent=anyClosed?'Hide all':'Reveal all'; deckCount(page);
+  }));
+  document.querySelectorAll('.shuffle').forEach(b=>b.addEventListener('click',()=>{
+    const deck=b.closest('.page').querySelector('.deck'), cards=[...deck.children];
+    for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [cards[i],cards[j]]=[cards[j],cards[i]];}
+    cards.forEach(c=>{c.setAttribute('aria-pressed','false'); deck.appendChild(c);});
+    const fa=b.closest('.page').querySelector('.flip-all'); if(fa) fa.textContent='Reveal all';
+  }));
+
+  // multiple choice
+  const mcs=[...document.querySelectorAll('.mcq')];
+  function answer(card,btn){
+    if(card.classList.contains('done')) return;
+    card.classList.add('done');
+    const ok=btn.dataset.ok==='1', fb=card.querySelector('.feedback');
+    card.dataset.right=ok?'1':'0'; btn.classList.add(ok?'correct':'wrong');
+    if(!ok){ card.querySelector('.opt[data-ok="1"]').classList.add('correct'); fb.textContent='Not quite. The answer is '+card.dataset.answer+'.'; fb.className='feedback no'; }
+    else { fb.textContent='Correct.'; fb.className='feedback ok'; }
+  }
+  mcs.forEach(card=>card.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('pointerdown',()=>answer(card,btn));
+    btn.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();answer(card,btn);} });
+  }));
+
+  // journal entries
+  function reveal(card,open){ card.classList.toggle('open',open); const b=card.querySelector('.reveal-btn'); b.setAttribute('aria-expanded',open); b.textContent=open?'Hide entry':'Reveal entry'; if(open) card.dataset.seen='1'; }
+  document.querySelectorAll('.je-card').forEach(card=>{
+    card.querySelector('.reveal-btn').addEventListener('click',()=>reveal(card,!card.classList.contains('open')));
+    card.querySelector('.cover').addEventListener('click',()=>reveal(card,true));
+  });
+  document.querySelectorAll('.reveal-all').forEach(b=>b.addEventListener('click',()=>{
+    const cards=[...b.closest('.page').querySelectorAll('.je-card')], anyClosed=cards.some(c=>!c.classList.contains('open'));
+    cards.forEach(c=>reveal(c,anyClosed)); b.textContent=anyClosed?'Hide all on this page':'Reveal all on this page';
+  }));
+
+  // cash flows
+  const rows=[...document.querySelectorAll('li.cf')], cfScore=document.getElementById('cf-score');
+  rows.forEach(r=>r.querySelectorAll('.segmented').forEach(g=>g.querySelectorAll('.seg').forEach(s=>s.addEventListener('pointerdown',()=>{
+    g.querySelectorAll('.seg').forEach(x=>x.setAttribute('aria-pressed','false')); s.setAttribute('aria-pressed','true'); r.classList.remove('ok','no'); r.querySelector('.cf-result').textContent='';
+  }))));
+  document.getElementById('cf-check').addEventListener('click',()=>{
+    let right=0, answered=0;
+    rows.forEach(r=>{ const a=r.querySelector('.act .seg[aria-pressed="true"]'), u=r.querySelector('.su .seg[aria-pressed="true"]'), res=r.querySelector('.cf-result'); r.classList.remove('ok','no');
+      if(!a||!u){res.textContent='';return;} answered++;
+      const ok=a.dataset.v===r.dataset.answer&&u.dataset.v===r.dataset.su; if(ok) right++;
+      r.classList.add(ok?'ok':'no'); res.textContent=ok?'✓':'✗'; res.style.color=ok?'var(--green)':'var(--red)'; });
+    cfScore.textContent=answered?(right+' of '+rows.length+' fully correct'+(answered<rows.length?' ('+(rows.length-answered)+' not finished)':'')):'Choose both answers for each item first.';
+  });
+  document.getElementById('cf-reset').addEventListener('click',()=>{ rows.forEach(r=>{r.classList.remove('ok','no');r.querySelector('.cf-result').textContent='';r.querySelectorAll('.seg').forEach(x=>x.setAttribute('aria-pressed','false'));}); cfScore.textContent=''; });
+
+  // financial statements reveal + arrows
+  function drawLinks(){
+    const box=document.getElementById('stmts'); if(!box) return;
+    const old=box.querySelector('svg.links'); if(old) old.remove();
+    if(!box.offsetParent) return;
+    const B=box.getBoundingClientRect(), NS='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','links');
+    const cell=(id,pos)=>{ const r=document.getElementById(id); if(!r) return null; const c=pos==='amt'?r.lastElementChild:r.firstElementChild; const q=c.getBoundingClientRect(); return {l:q.left-B.left,r:q.right-B.left,y:q.top-B.top+q.height/2}; };
+    const arrow=(d,x,y,dir)=>{ const p=document.createElementNS(NS,'path'); p.setAttribute('d',d); svg.appendChild(p);
+      const h=document.createElementNS(NS,'path'); h.setAttribute('class','head'); const s=6;
+      h.setAttribute('d',dir==='left'?'M'+x+' '+y+' l'+s+' '+(-s/1.4)+' v'+(s*1.4)+'z':'M'+x+' '+y+' l'+(-s)+' '+(-s/1.4)+' v'+(s*1.4)+'z'); svg.appendChild(h); };
+    const a=cell('ni-src','amt'), b=cell('ni-dst','amt'), c=cell('re-src','amt'), d=cell('re-dst','lab');
+    if(a&&b){ const x=Math.max(a.r,b.r)+4, o=16; arrow('M'+x+' '+a.y+' C'+(x+o)+' '+a.y+' '+(x+o)+' '+b.y+' '+(x+2)+' '+b.y, x, b.y, 'left'); }
+    if(c&&d){
+      if(d.l>c.r+8){ const x1=c.r+4, x2=d.l-4, m=(x1+x2)/2; arrow('M'+x1+' '+c.y+' C'+m+' '+c.y+' '+m+' '+d.y+' '+(x2-2)+' '+d.y, x2, d.y, 'right'); }
+      else { const t=cell('re-dst','amt'), xr=Math.max(c.r,t.r)+4, o2=22; arrow('M'+xr+' '+c.y+' C'+(xr+o2)+' '+c.y+' '+(xr+o2)+' '+t.y+' '+(t.r+6)+' '+t.y, t.r+4, t.y, 'left'); }
+    }
+    box.appendChild(svg);
+  }
+  const fsBtn=document.getElementById('fs-btn'), fsAns=document.getElementById('fs-answer');
+  fsBtn.addEventListener('click',()=>{ const open=fsAns.hidden; fsAns.hidden=!open; fsBtn.textContent=open?'Hide the statements':'Reveal the statements'; fsBtn.setAttribute('aria-expanded',open); if(open) requestAnimationFrame(drawLinks); });
+  const stm=document.getElementById('stmts'); if(stm&&'ResizeObserver' in window){ const ro=new ResizeObserver(()=>drawLinks()); ro.observe(stm); }
+
+  // finish page tallies
+  function finish(){
+    const done=mcs.filter(c=>c.classList.contains('done')), right=done.filter(c=>c.dataset.right==='1').length;
+    document.getElementById('fin-mc').textContent=done.length?right+' / '+done.length:'—';
+    const fl=document.querySelectorAll('.flash'), seen=document.querySelectorAll('.flash.seen').length;
+    document.getElementById('fin-terms').textContent=seen+' / '+fl.length;
+    const je=document.querySelectorAll('.je-card'), jes=document.querySelectorAll('.je-card[data-seen="1"]').length;
+    document.getElementById('fin-je').textContent=jes+' / '+je.length;
+  }
+
+  const start=ids.indexOf(location.hash.slice(1));
+  show(start>-1?start:0,1);
+}
+</script>
+</body>
+</html>
